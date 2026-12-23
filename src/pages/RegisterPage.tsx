@@ -1,66 +1,94 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { api, ApiError, setToken } from '../lib/api';
-import type { AuthResponse } from '../types/task';
+import { AuthLayout } from '../components/AuthLayout';
+import { useAuth } from '../context/AuthContext';
+import { ApiError } from '../lib/api';
 
 export function RegisterPage() {
+  const { register } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitting(true);
     setError(null);
-    setLoading(true);
     try {
-      const res = await api.post<AuthResponse>('/auth/register', {
-        email,
-        password,
-      });
-      setToken(res.access_token);
-      navigate('/tasks');
+      await register({ email, password });
+      navigate('/');
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Gagal registrasi');
+      setError(err instanceof ApiError ? err.message : 'Gagal mendaftar');
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
   return (
-    <main className="auth-card">
-      <h1>Daftar Akun</h1>
-      <form onSubmit={handleSubmit} className="stack">
-        <label>
-          Email
+    <AuthLayout title="Buat Akun" subtitle="Mulai kelola task kamu dengan lebih rapi">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <label className="flex flex-col gap-1.5">
+          <span className="text-xs font-bold uppercase tracking-wide text-[#111111]">Email</span>
           <input
+            className="field-base rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#111111] placeholder:text-[#9a9a9a]"
             type="email"
-            required
+            placeholder="nama@email.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="nama@email.com"
+            required
           />
         </label>
-        <label>
-          Kata Sandi (min. 8 karakter)
+        <label className="flex flex-col gap-1.5">
+          <span className="text-xs font-bold uppercase tracking-wide text-[#111111]">Password</span>
           <input
+            className="field-base rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#111111] placeholder:text-[#9a9a9a]"
             type="password"
-            required
-            minLength={8}
+            placeholder="Minimal 8 karakter"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Minimal 8 karakter"
+            minLength={8}
+            required
           />
         </label>
-        {error && <p className="error">{error}</p>}
-        <button type="submit" disabled={loading}>
-          {loading ? 'Mendaftarkan...' : 'Daftar'}
+
+        {error && (
+          <p className="animate-fade-in neo-border rounded-lg bg-[#fecaca] px-3 py-2 text-sm font-semibold text-[#111111]">
+            {error}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="neo-border neo-press mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#bef264] px-4 py-2.5 text-sm font-extrabold uppercase tracking-wide text-[#111111] shadow-[5px_5px_0_0_#111111] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {submitting && (
+            <svg className="h-4 w-4 animate-spin-slow" viewBox="0 0 24 24" fill="none">
+              <circle
+                cx="12"
+                cy="12"
+                r="9"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeDasharray="40"
+                strokeDashoffset="10"
+                opacity="0.9"
+              />
+            </svg>
+          )}
+          {submitting ? 'Mendaftar...' : 'Daftar'}
         </button>
       </form>
-      <p className="muted">
-        Sudah punya akun? <Link to="/login">Masuk di sini</Link>
+
+      <p className="mt-6 text-center text-sm font-medium text-[#4b4b4b]">
+        Sudah punya akun?{' '}
+        <Link to="/login" className="font-bold text-[#111111] underline decoration-[#bef264] decoration-4 underline-offset-2">
+          Login
+        </Link>
       </p>
-    </main>
+    </AuthLayout>
   );
 }

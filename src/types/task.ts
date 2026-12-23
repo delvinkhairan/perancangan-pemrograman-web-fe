@@ -3,8 +3,8 @@ export type Priority = 'low' | 'medium' | 'high';
 export interface Task {
   id: string;
   title: string;
-  description: string | null;
-  dueDate: string | null;
+  description?: string | null;
+  dueDate?: string | null;
   priority: Priority;
   done: boolean;
   createdAt: string;
@@ -13,16 +13,9 @@ export interface Task {
 
 export interface CreateTaskInput {
   title: string;
-  description?: string | null;
-  dueDate?: string | null;
+  description?: string;
+  dueDate?: string;
   priority?: Priority;
 }
 
-export interface AuthResponse {
-  user: {
-    id: string;
-    email: string;
-    createdAt: string;
-  };
-  access_token: string;
-}
+export type UpdateTaskInput = Partial<CreateTaskInput> & { done?: boolean };

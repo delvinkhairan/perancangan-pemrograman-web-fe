@@ -1,146 +1,155 @@
-:root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #0f172a;
-  background: #f8fafc;
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
+html {
+  color-scheme: light;
 }
 
 body {
-  margin: 0;
-  padding: 2rem 1rem;
+  font-family: var(--font-sans);
+  background: #faf6ec;
+  color: #111111;
+  min-height: 100vh;
 }
 
-.container {
-  max-width: 720px;
-  margin: 0 auto;
-  display: grid;
-  gap: 1rem;
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #111111 transparent;
 }
 
-.auth-card,
-.card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1.5rem;
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.auth-card {
-  max-width: 420px;
-  margin: 4rem auto;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.stack {
-  display: grid;
-  gap: 0.75rem;
-}
-
-label {
-  display: grid;
-  gap: 0.35rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-input,
-textarea,
-select {
-  width: 100%;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font: inherit;
-}
-
-button {
-  padding: 0.6rem 1rem;
-  border: none;
-  border-radius: 8px;
-  background: #2563eb;
-  color: #fff;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button.secondary {
-  background: #e2e8f0;
-  color: #0f172a;
-}
-
-button.danger {
-  background: #dc2626;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.error {
-  color: #dc2626;
-  font-size: 0.9rem;
-}
-
-.muted {
-  color: #64748b;
-  font-size: 0.9rem;
-}
-
-.task-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.task-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-}
-
-.task-list li.done strong {
-  text-decoration: line-through;
-  color: #64748b;
-}
-
-.actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.badge {
-  font-size: 0.75rem;
-  padding: 0.15rem 0.5rem;
+*::-webkit-scrollbar-thumb {
+  background: #111111;
   border-radius: 999px;
-  text-transform: uppercase;
 }
 
-.badge.low {
-  background: #e0f2fe;
-  color: #0369a1;
+/* ---------- App background ---------- */
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  isolation: isolate;
 }
 
-.badge.medium {
-  background: #fef3c7;
-  color: #b45309;
+.app-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at 50% 0%, black, transparent 80%);
 }
 
-.badge.high {
-  background: #fee2e2;
-  color: #b91c1c;
+/* ---------- Neubrutalist surfaces ---------- */
+
+.neo-border {
+  border: 3px solid #111111;
+}
+
+.neo-card {
+  background: #ffffff;
+  border: 3px solid #111111;
+  box-shadow: 6px 6px 0 0 #111111;
+}
+
+.neo-shadow-sm {
+  box-shadow: 3px 3px 0 0 #111111;
+}
+
+.neo-press {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neo-press:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 0 #111111;
+}
+
+.neo-press:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 0 #111111;
+}
+
+.neo-press-sm {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neo-press-sm:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 #111111;
+}
+
+.neo-press-sm:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 #111111;
+}
+
+.field-base {
+  background: #ffffff;
+  border: 3px solid #111111;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.field-base:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 0 #111111;
+  transform: translate(-2px, -2px);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float-shape {
+  0%, 100% { transform: translateY(0) rotate(var(--shape-rot, 0deg)); }
+  50% { transform: translateY(-14px) rotate(calc(var(--shape-rot, 0deg) + 6deg)); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease both;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+
+.animate-float-shape {
+  animation: float-shape 7s ease-in-out infinite;
 }
